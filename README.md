@@ -1,16 +1,15 @@
 # MCFWI
 
-This repository contains the official implementation for the paper: **Mutually Calibrated FWI: Reconciling Structural and Semantic Consistencies in Wavefield Features**.
+This repository contains the official implementation for the paper: **Mutually Calibrated FWI: Cross-Branch Gating for Velocity Inversion**.
 
 ## 1. Overview
 
-Deep learning full-waveform inversion (DL-FWI) reduces the inference time for seismic data processing to merely a few seconds.
-Popular deep networks typically rely on shared static weights, failing to accommodate the spatial variability of wavefield propagation. Consequently, they tend to blur deep geological structures.
-To overcome this limitation, a mutually calibrated FWI (MCFWI) approach driven by highly adaptive dynamic weight allocation is proposed.
-Through dual-gating mechanism, MCFWI achieves bidirectional filtering of wavefield features: 1) Channel gating exploits the structural consistency of convolutions to verify the reliability of wavefield states; and 2) spatial gating leverages the semantic consistency of attention to evaluate the validity of wavefield geometry.
-Comprehensive evaluations on synthetic datasets, OpenFWI and Marmousi \uppercase\expandafter{\romannumeral 2} slice, demonstrate that MCFWI achieves state-of-the-art performance. 
-Compared to existing DL-FWI baseline models, our method significantly enhances the network's expressive freedom, successfully striking a balance between reconstructing a stable macro background and delineating deep geological structures. 
-Furthermore, it exhibits superior macro-stratigraphic awareness and robust convergence on field data, FAN-10000m, offering a reliable and scalable solution for building high-fidelity velocity models at a moderate computational cost.
+Deep velocity structures can be difficult to constrain from seismic observations, and prediction errors in deep-learning full-waveform inversion (DL-FWI) reflect both observational limitations and how learned models use the available records.
+To improve the use of recorded information, we propose a mutually calibrated FWI (MCFWI).
+The method uses bidirectional channel and spatial gates with residual gains in (1, 2) to cross-modulate convolutional and window-attention features, followed by channel recalibration using global pooling.
+Evaluations on OpenFWI and Marmousi II slices demonstrate competitive velocity accuracy and structural similarity.
+Controlled ablations on CurveVelB, using the same loss function and three independent training runs per variant, show lower mean whole-model and deep-region errors for the full architecture than for the tested ablated variants. The deep region denotes the bottom third of each model. Frozen-weight perturbation tests reveal marked sensitivity to source-wavelet changes, trace removal, and strong additive noise.
+Field evaluation on FAN-10000m reports normalized MAE of survey-trained predictions relative to a reference velocity model. The results suggest potential for rapid initial-velocity estimation. Input-window tests further highlight the sensitivity of prediction quality to the window-adaptation procedure.
 <img width="941" height="620" alt="image" src="https://github.com/user-attachments/assets/651cb1fb-5d38-4347-aca0-f14e28b0ecfe" />
 
 
